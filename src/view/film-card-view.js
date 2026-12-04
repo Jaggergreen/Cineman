@@ -18,11 +18,7 @@ export default class FilmCardView {
   }
 
   getElement() {
-    if (!this.element) {
-      this.element = createElement(this.getTemplate());
-    }
-
-    return this.element;
+    return createElement(this.getTemplate());
   }
 
   removeElemnet() {
