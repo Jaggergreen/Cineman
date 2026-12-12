@@ -4,7 +4,7 @@ import { createFilmDetailsControlsTemplate } from './template/film-details-contr
 import { createFilmDetailsCommentsTemplate } from './template/film-details-comments-template.js';
 import { createFilmDetailsNewCommentTemplate } from './template/film-details-new-comment-template.js';
 
-const createFilmDetailsTemplate = () => `
+const createFilmDetailsTemplate = (film, comments) => `
   <section class="film-details">
     <form class="film-details__inner" action="" method="get">
       <div class="film-details__top-container">
@@ -12,7 +12,7 @@ const createFilmDetailsTemplate = () => `
           <button class="film-details__close-btn" type="button">close</button>
         </div>
 
-        ${createFilmDetailsInfoTemplate()}
+        ${createFilmDetailsInfoTemplate(film)}
 
         ${createFilmDetailsControlsTemplate()}
 
@@ -20,9 +20,9 @@ const createFilmDetailsTemplate = () => `
 
       <div class="film-details__bottom-container">
         <section class="film-details__comments-wrap">
-          <h3 class="film-details__comments-title">Comments <span class="film-details__comments-count">4</span></h3>
+          <h3 class="film-details__comments-title">Comments <span class="film-details__comments-count">${comments.length}</span></h3>
 
-          ${createFilmDetailsCommentsTemplate()}
+          ${createFilmDetailsCommentsTemplate(comments)}
 
           ${createFilmDetailsNewCommentTemplate()}
 
@@ -33,8 +33,13 @@ const createFilmDetailsTemplate = () => `
 `;
 
 export default class FilmDetailsView {
+  constructor (film, comments) {
+    this.film = film;
+    this.comments = comments;
+  }
+
   getTemplate() {
-    return createFilmDetailsTemplate();
+    return createFilmDetailsTemplate(this.film, this.comments);
   }
 
   getElement() {
