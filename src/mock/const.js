@@ -1,5 +1,22 @@
 const FILMS_COUNT = 5;
 const MAX_COMMENTS_PER_FILM = 4;
+const MINUTES_IN_HOUR = 60;
+const MAX_DESCRIPTION_LENGTH = 139;
+
+const Rating = {
+  MIN: 4,
+  MAX: 10,
+};
+
+const Runtime = {
+  MIN: 15,
+  MAX: 140,
+};
+
+const ReleaseYears = {
+  START: 1917,
+  END: 2025,
+};
 
 const titles = [
   'A Little Pony Without The Carpet',
@@ -9,7 +26,7 @@ const titles = [
   'Santa Claus Conquers the Martians',
   'Popeye the Sailor Meets Sindbad the Sailor',
   'The Great Flamarion',
-  'Made for Each Other',
+  'Made for Each Other'
 ];
 
 const posters = [
@@ -19,7 +36,7 @@ const posters = [
   'santa-claus-conquers-the-martians.jpg',
   'sagebrush-trail.jpg',
   'popeye-meets-sinbad.png',
-  'made-for-each-other.png',
+  'made-for-each-other.png'
 ];
 
 const ageRatings = [0, 8, 12, 16, 18, 21];
@@ -32,7 +49,7 @@ const directors = [
   'Martin Scorsese',
   'Steven Spielberg',
   'Christopher Nolan',
-  'Quentin Tarantino',
+  'Quentin Tarantino'
 ];
 
 const writers = [
@@ -44,7 +61,7 @@ const writers = [
   'John Ridley',
   'Danny Strong',
   'Melissa Rosenberg',
-  'Angela Robinson',
+  'Angela Robinson'
 ];
 
 const actors = [
@@ -57,7 +74,7 @@ const actors = [
   'Keira Knightley',
   'Kate Winslet',
   'Ewan McGregor',
-  'Charlie Hunnam',
+  'Charlie Hunnam'
 ];
 
 const countries = [
@@ -66,16 +83,16 @@ const countries = [
   'England',
   'France',
   'Germany',
-  'Spain',
+  'Spain'
 ];
 
 const genres = [
-  'action',
-  'adventure',
-  'drama',
-  'comedy',
-  'fantasy',
-  'horror',
+  'Action',
+  'Adventure',
+  'Drama',
+  'Comedy',
+  'Fantasy',
+  'Horror'
 ];
 
 const descriptions = [
@@ -89,12 +106,19 @@ const descriptions = [
   'Sed sed nisi sed augue convallis suscipit in sed felis.',
   'Aliquam erat volutpat.',
   'Nunc fermentum tortor ac porta dapibus.',
-  'In rutrum ac purus sit amet tempus.',
+  'In rutrum ac purus sit amet tempus.'
 ];
+
+const emotions = ['smile', 'sleeping', 'puke', 'angry'];
 
 export {
   FILMS_COUNT,
   MAX_COMMENTS_PER_FILM,
+  MINUTES_IN_HOUR,
+  MAX_DESCRIPTION_LENGTH,
+  Rating,
+  Runtime,
+  ReleaseYears,
   titles,
   writers,
   ageRatings,
@@ -104,4 +128,5 @@ export {
   directors,
   genres,
   countries,
+  emotions,
 };

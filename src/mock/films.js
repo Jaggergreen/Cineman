@@ -1,9 +1,10 @@
-import { generateFilmInfo } from './film-info.js';
 import {
   FILMS_COUNT,
   MAX_COMMENTS_PER_FILM,
 } from './const.js';
+
 import { getRandomInt } from '../utils.js';
+import { generateFilmInfo } from './film-info.js';
 
 const generateFilms = () => {
   const films = Array.from({length: FILMS_COUNT}, generateFilmInfo);
@@ -20,7 +21,10 @@ const generateFilms = () => {
     return {
       id: String(index + 1),
       filmInfo: film,
-      comments: (hasComments) ? Array.from({length: filmCommentsCount}, (_value, commentIndex) => String(totalCommentsCount - commentIndex)) : [],
+      comments:
+        (hasComments)
+          ? Array.from({length: filmCommentsCount}, (_value, commentIndex) => String(totalCommentsCount - commentIndex))
+          : [],
     };
   });
 };
