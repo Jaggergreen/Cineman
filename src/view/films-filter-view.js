@@ -10,19 +10,21 @@ const createFilmsFilterTemplate = () => `
   `;
 
 export default class FilmsFilterView {
-  getTemplate() {
+  #element = null;
+
+  get template() {
     return createFilmsFilterTemplate();
   }
 
-  getElement() {
-    if (!this.element) {
-      this.element = createElement(this.getTemplate());
+  get element() {
+    if (!this.#element) {
+      this.#element = createElement(this.template);
     }
 
-    return this.element;
+    return this.#element;
   }
 
   removeElemnet() {
-    this.element = null;
+    this.#element = null;
   }
 }

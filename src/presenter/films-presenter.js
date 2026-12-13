@@ -7,29 +7,36 @@ import FilmDetailsView from '../view/film-details-view.js';
 import ShowMoreButtonView from '../view/show-more-button-view.js';
 
 export default class FilmsPresenter {
-  filmsComponent = new FilmsView();
-  filmsListComponent = new FilmsListView();
-  filmsListContainerComponent = new FilmsListContainerView();
-  showMoreButtonComponent = new ShowMoreButtonView();
+  #filmsComponent = new FilmsView();
+  #filmsListComponent = new FilmsListView();
+  #filmsListContainerComponent = new FilmsListContainerView();
+  #showMoreButtonComponent = new ShowMoreButtonView();
+
+  #container = null;
+  #filmsModel = null;
+  #commentsModel = null;
+
+  #films = [];
 
   init = (container, filmsModel, commentsModel) => {
-    this.container = container;
-    this.filmsModel = filmsModel;
-    this.films = [...this.filmsModel.getFilms()];
-    this.commentsModel = commentsModel;
-    this.comments = commentsModel.getComments(this.films[0]);
-    this.allComments = commentsModel.allComments;
+    this.#container = container;
+    this.#filmsModel = filmsModel;
+    this.#commentsModel = commentsModel;
 
-    render(this.filmsComponent, this.container);
-    render(this.filmsListComponent, this.filmsComponent.getElement());
-    render(this.filmsListContainerComponent, this.filmsListComponent.getElement());
+    this.#films = [...this.#filmsModel.films];
 
-    for (let i = 0; i < this.films.length; i++) {
-      render(new FilmCardView(this.films[i]), this.filmsListContainerComponent.getElement());
+    commentsModel.comments = this.#films[0];
+
+    render(this.#filmsComponent, this.#container);
+    render(this.#filmsListComponent, this.#filmsComponent.element);
+    render(this.#filmsListContainerComponent, this.#filmsListComponent.element);
+
+    for (let i = 0; i < this.#films.length; i++) {
+      render(new FilmCardView(this.#films[i]), this.#filmsListContainerComponent.element);
     }
 
-    render(this.showMoreButtonComponent, this.filmsListComponent.getElement());
+    render(this.#showMoreButtonComponent, this.#filmsListComponent.element);
 
-    render(new FilmDetailsView(this.films[0], this.comments), this.container.parentElement);
+    render(new FilmDetailsView(this.#films[0], this.#commentsModel.comments), this.#container.parentElement);
   };
 }
