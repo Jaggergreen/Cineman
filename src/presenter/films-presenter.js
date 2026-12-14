@@ -11,6 +11,7 @@ export default class FilmsPresenter {
   #filmsListComponent = new FilmsListView();
   #filmsListContainerComponent = new FilmsListContainerView();
   #showMoreButtonComponent = new ShowMoreButtonView();
+  #filmDetailsComponent = null;
 
   #container = null;
   #filmsModel = null;
@@ -25,18 +26,59 @@ export default class FilmsPresenter {
 
     this.#films = [...this.#filmsModel.films];
 
-    commentsModel.comments = this.#films[0];
-
     render(this.#filmsComponent, this.#container);
     render(this.#filmsListComponent, this.#filmsComponent.element);
     render(this.#filmsListContainerComponent, this.#filmsListComponent.element);
 
-    for (let i = 0; i < this.#films.length; i++) {
-      render(new FilmCardView(this.#films[i]), this.#filmsListContainerComponent.element);
-    }
+    this.#films.forEach((film) => this.#renderFilm(film, this.#filmsListContainerComponent.element));
 
     render(this.#showMoreButtonComponent, this.#filmsListComponent.element);
+  };
 
-    render(new FilmDetailsView(this.#films[0], this.#commentsModel.comments), this.#container.parentElement);
+  #renderFilm(film, container) {
+    const filmCardComponent = new FilmCardView(film);
+
+    const filmDetailsLinkElement = filmCardComponent.element.querySelector('a');
+
+    filmDetailsLinkElement.addEventListener('click', () => {
+      this.#openFilmDetails(film);
+      document.addEventListener('keydown', this.#onEscKeyPress);
+    });
+
+    render(filmCardComponent, container);
+  }
+
+  #renderFilmDetails(film) {
+    this.#commentsModel.comments = film;
+    const comments = this.#commentsModel.comments;
+    this.#filmDetailsComponent = new FilmDetailsView(film, comments);
+
+    render(this.#filmDetailsComponent, this.#container.parentElement);
+
+    const closeButtonFilmDetailsElement = this.#filmDetailsComponent.element.querySelector('.film-details__close-btn');
+
+    closeButtonFilmDetailsElement.addEventListener('click', () => {
+      this.#closeFilmDetails();
+      document.removeEventListener('keydown', this.#onEscKeyPress);
+    });
+  }
+
+  #openFilmDetails(film) {
+    this.#renderFilmDetails(film);
+    document.body.classList.add('hide-overflow');
+  }
+
+  #closeFilmDetails() {
+    this.#filmDetailsComponent.element.remove();
+    this.#filmDetailsComponent = null;
+    document.body.classList.remove('hide-overflow');
+  }
+
+  #onEscKeyPress = (evt) => {
+    if (evt.key === 'Esc' || evt.key === 'Escape') {
+      evt.preventDefault();
+      this.#closeFilmDetails();
+      document.removeEventListener('keydown', this.#onEscKeyPress);
+    }
   };
 }
