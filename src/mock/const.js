@@ -1,4 +1,5 @@
-const FILMS_COUNT = 5;
+const FILMS_COUNT = 7;
+const FILMS_COUNT_PER_GROUP = 5;
 const MAX_COMMENTS_PER_FILM = 4;
 const MINUTES_IN_HOUR = 60;
 const MAX_DESCRIPTION_LENGTH = 139;
@@ -113,6 +114,7 @@ const emotions = ['smile', 'sleeping', 'puke', 'angry'];
 
 export {
   FILMS_COUNT,
+  FILMS_COUNT_PER_GROUP,
   MAX_COMMENTS_PER_FILM,
   MINUTES_IN_HOUR,
   MAX_DESCRIPTION_LENGTH,
