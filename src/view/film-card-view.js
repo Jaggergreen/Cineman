@@ -13,19 +13,26 @@ const createFilmCardTemplate = (film) => `
 `;
 
 export default class FilmCardView {
+  #film = null;
+  #element = null;
+
   constructor(film) {
-    this.film = film;
+    this.#film = film;
   }
 
-  getTemplate() {
-    return createFilmCardTemplate(this.film);
+  get template() {
+    return createFilmCardTemplate(this.#film);
   }
 
-  getElement() {
-    return createElement(this.getTemplate());
+  get element() {
+    if (!this.#element) {
+      this.#element = createElement(this.template);
+    }
+
+    return this.#element;
   }
 
   removeElemnet() {
-    this.element = null;
+    this.#element = null;
   }
 }

@@ -15,11 +15,11 @@ const footerStatisticsElement = bodyElement.querySelector('.footer__statistics')
 const filmsModel = new FilmsModel();
 const commentsModel = new CommentsModel(filmsModel);
 
-const filmsPresenter = new FilmsPresenter();
+const filmsPresenter = new FilmsPresenter(siteMainElement, filmsModel, commentsModel);
 
 render(new HeaderProfileView(), siteHeaderElement);
 render(new FooterStatisticsView(), footerStatisticsElement);
 render(new FilmsFilterView(), siteMainElement);
 render(new FilmsSortView(), siteMainElement);
 
-filmsPresenter.init(siteMainElement, filmsModel, commentsModel);
+filmsPresenter.init();
