@@ -1,4 +1,4 @@
-import { createElement } from '../render.js';
+import AbstractView from '../framework/view/abstract-view.js';
 
 const createFilmsFilterTemplate = () => `
     <nav class="main-navigation">
@@ -9,22 +9,8 @@ const createFilmsFilterTemplate = () => `
     </nav>
   `;
 
-export default class FilmsFilterView {
-  #element = null;
-
+export default class FilmsFilterView extends AbstractView {
   get template() {
     return createFilmsFilterTemplate();
-  }
-
-  get element() {
-    if (!this.#element) {
-      this.#element = createElement(this.template);
-    }
-
-    return this.#element;
-  }
-
-  removeElemnet() {
-    this.#element = null;
   }
 }

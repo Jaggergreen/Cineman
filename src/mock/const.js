@@ -1,4 +1,4 @@
-const FILMS_COUNT = 7;
+const FILMS_COUNT = 8;
 const FILMS_COUNT_PER_GROUP = 5;
 const MAX_COMMENTS_PER_FILM = 4;
 const MINUTES_IN_HOUR = 60;

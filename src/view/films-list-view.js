@@ -1,4 +1,4 @@
-import { createElement } from '../render.js';
+import AbstractView from '../framework/view/abstract-view.js';
 import { createFilmsListTitleTemplate } from './template/films-list-title-template.js';
 
 const createFilmsListTemplate = () => `
@@ -9,22 +9,8 @@ const createFilmsListTemplate = () => `
   </section>
 `;
 
-export default class FilmsListView {
-  #element = null;
-
+export default class FilmsListView extends AbstractView {
   get template() {
     return createFilmsListTemplate();
-  }
-
-  get element() {
-    if (!this.#element) {
-      this.#element = createElement(this.template);
-    }
-
-    return this.#element;
-  }
-
-  removeElemnet() {
-    this.#element = null;
   }
 }
