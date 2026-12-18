@@ -6,4 +6,14 @@ export default class ShowMoreButtonView extends AbstractView {
   get template() {
     return createShowMoreButtonTemplate();
   }
+
+  setShowMoreButtonClickHandler = (callback) => {
+    this._callback.click = callback;
+
+    this.element.addEventListener('click', this.#showMoreButtonClickHandler);
+  };
+
+  #showMoreButtonClickHandler = () => {
+    this._callback.click();
+  };
 }

@@ -1,4 +1,4 @@
-import { createElement } from '../render.js';
+import AbstractView from '../framework/view/abstract-view.js';
 import { createFilmCardInfoTemplate } from './template/film-card-info-template.js';
 import { createFilmCardControlsTemplate } from './template/film-card-controls-template.js';
 
@@ -12,11 +12,11 @@ const createFilmCardTemplate = (film) => `
   </article>
 `;
 
-export default class FilmCardView {
+export default class FilmCardView extends AbstractView {
   #film = null;
-  #element = null;
 
   constructor(film) {
+    super();
     this.#film = film;
   }
 
@@ -24,15 +24,14 @@ export default class FilmCardView {
     return createFilmCardTemplate(this.#film);
   }
 
-  get element() {
-    if (!this.#element) {
-      this.#element = createElement(this.template);
-    }
+  setCardClickHandler = (callback) => {
+    this._callback.click = callback;
 
-    return this.#element;
-  }
+    this.element.querySelector('a').addEventListener('click', this.#cardClickHandler);
+  };
 
-  removeElemnet() {
-    this.#element = null;
-  }
+  #cardClickHandler = (evt) => {
+    evt.preventDefault();
+    this._callback.click();
+  };
 }
