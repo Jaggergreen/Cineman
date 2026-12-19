@@ -1,4 +1,4 @@
-import { formateDateToHumanDate } from '../../utils.js';
+import { formateDateToHumanDate } from '../../utils/film.js';
 
 const changeGenresTitleDisplay = (genre) => genre.length > 1 ? 'Genres' : 'Genre';
 

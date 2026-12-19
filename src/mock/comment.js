@@ -5,7 +5,8 @@ import {
   emotions,
 } from './const.js';
 
-import { getRandomArrayElement, getRandomDateByYears } from '../utils.js';
+import { getRandomArrayElement } from '../utils/common.js';
+import { getRandomDateByYears } from '../utils/film.js';
 
 const generateComment = () => ({
   author: getRandomArrayElement(authors),

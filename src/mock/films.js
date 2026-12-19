@@ -3,7 +3,7 @@ import {
   MAX_COMMENTS_PER_FILM,
 } from './const.js';
 
-import { getRandomInt } from '../utils.js';
+import { getRandomInt } from '../utils/common.js';
 import { generateFilmInfo } from './film-info.js';
 
 const generateFilms = () => {
