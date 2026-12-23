@@ -1,5 +1,5 @@
 import { MAX_DESCRIPTION_LENGTH } from '../../mock/const.js';
-import { formateDateToYear } from '../../utils.js';
+import { formateDateToYear } from '../../utils/film.js';
 
 const cutDescription = (description) =>
   description.length > MAX_DESCRIPTION_LENGTH

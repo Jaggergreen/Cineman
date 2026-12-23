@@ -1,8 +1,22 @@
-const FILMS_COUNT = 7;
+import { getRandomInt } from '../utils/common.js';
+
+const FILMS_COUNT = getRandomInt(1, 40);
 const FILMS_COUNT_PER_GROUP = 5;
 const MAX_COMMENTS_PER_FILM = 4;
 const MINUTES_IN_HOUR = 60;
 const MAX_DESCRIPTION_LENGTH = 139;
+
+const UserProfileRank = {
+  NOVICE: 1,
+  FAN: 11,
+  MOVIE_BUFF: 21,
+};
+
+const UserProfileTitle = {
+  NOVICE: 'Novice',
+  FAN: 'Fan',
+  MOVIE_BUFF: 'Movie Buff',
+};
 
 const Rating = {
   MIN: 4,
@@ -118,6 +132,8 @@ export {
   MAX_COMMENTS_PER_FILM,
   MINUTES_IN_HOUR,
   MAX_DESCRIPTION_LENGTH,
+  UserProfileRank,
+  UserProfileTitle,
   Rating,
   Runtime,
   ReleaseYears,

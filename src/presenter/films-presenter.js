@@ -1,4 +1,4 @@
-import { render } from '../render.js';
+import { render } from '../framework/render.js';
 import { FILMS_COUNT_PER_GROUP } from '../mock/const.js';
 import FilmsView from '../view/films-view.js';
 import FilmsListView from '../view/films-list-view.js';
@@ -38,9 +38,7 @@ export default class FilmsPresenter {
   #renderFilm(film, container) {
     const filmCardComponent = new FilmCardView(film);
 
-    const filmDetailsLinkElement = filmCardComponent.element.querySelector('a');
-
-    filmDetailsLinkElement.addEventListener('click', () => {
+    filmCardComponent.setCardClickHandler(() => {
       this.#openFilmDetails(film);
       document.addEventListener('keydown', this.#onEscKeyPress);
     });
@@ -55,9 +53,7 @@ export default class FilmsPresenter {
 
     render(this.#filmDetailsComponent, this.#container.parentElement);
 
-    const closeButtonFilmDetailsElement = this.#filmDetailsComponent.element.querySelector('.film-details__close-btn');
-
-    closeButtonFilmDetailsElement.addEventListener('click', () => {
+    this.#filmDetailsComponent.setCloseBtnClickHandler(() => {
       this.#closeFilmDetails();
       document.removeEventListener('keydown', this.#onEscKeyPress);
     });
@@ -112,7 +108,7 @@ export default class FilmsPresenter {
     if (this.#films.length > FILMS_COUNT_PER_GROUP) {
       render(this.#showMoreButtonComponent, this.#filmsListComponent.element);
 
-      this.#showMoreButtonComponent.element.addEventListener('click', this.#onShowMoreButtonClick);
+      this.#showMoreButtonComponent.setShowMoreButtonClickHandler(this.#onShowMoreButtonClick);
     }
   }
 }

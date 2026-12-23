@@ -1,4 +1,4 @@
-import { formateDateToDateWithTime } from '../../utils.js';
+import { formateDateToDateWithTime } from '../../utils/film.js';
 
 const createCommentTemplate = ({author, comment, date, emotion}) => `
   <li class="film-details__comment">

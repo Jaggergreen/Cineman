@@ -3,7 +3,8 @@ import {
   MAX_COMMENTS_PER_FILM,
 } from './const.js';
 
-import { getRandomInt } from '../utils.js';
+import dayjs from 'dayjs';
+import { getRandomInt } from '../utils/common.js';
 import { generateFilmInfo } from './film-info.js';
 
 const generateFilms = () => {
@@ -18,6 +19,8 @@ const generateFilms = () => {
 
     totalCommentsCount += filmCommentsCount;
 
+    const alreadyWatched = Boolean(getRandomInt());
+
     return {
       id: String(index + 1),
       filmInfo: film,
@@ -25,6 +28,12 @@ const generateFilms = () => {
         (hasComments)
           ? Array.from({length: filmCommentsCount}, (_value, commentIndex) => String(totalCommentsCount - commentIndex))
           : [],
+      userDetails: {
+        watchlist: Boolean(getRandomInt()),
+        alreadyWatched,
+        watchingDate: (alreadyWatched) ? dayjs() : null,
+        favorite: Boolean(getRandomInt()),
+      },
     };
   });
 };

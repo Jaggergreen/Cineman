@@ -1,23 +1,19 @@
-import { createElement } from '../render.js';
+import AbstractView from '../framework/view/abstract-view.js';
 
-const createFooterStatisticsTemplate = () => '<p>130 291 movies inside</p>';
+const createFooterStatisticsTemplate = (allFilmsCount) =>
+  allFilmsCount === 1
+    ? `<p>${allFilmsCount} movie inside</p>`
+    : `<p>${allFilmsCount} movies inside</p>`;
 
-export default class FooterStatisticsView {
-  #element = null;
+export default class FooterStatisticsView extends AbstractView {
+  #allFilmsCount = null;
+
+  constructor(allFilmsCount) {
+    super();
+    this.#allFilmsCount = allFilmsCount;
+  }
 
   get template() {
-    return createFooterStatisticsTemplate();
-  }
-
-  get element() {
-    if (!this.#element) {
-      this.#element = createElement(this.template);
-    }
-
-    return this.#element;
-  }
-
-  removeElemnet() {
-    this.#element = null;
+    return createFooterStatisticsTemplate(this.#allFilmsCount);
   }
 }

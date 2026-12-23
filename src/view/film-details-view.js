@@ -1,4 +1,4 @@
-import { createElement } from '../render.js';
+import AbstractView from '../framework/view/abstract-view.js';
 import { createFilmDetailsInfoTemplate } from './template/film-details-info-template.js';
 import { createFilmDetailsControlsTemplate } from './template/film-details-controls-template.js';
 import { createFilmDetailsCommentsTemplate } from './template/film-details-comments-template.js';
@@ -32,12 +32,12 @@ const createFilmDetailsTemplate = (film, comments) => `
   </section>
 `;
 
-export default class FilmDetailsView {
+export default class FilmDetailsView extends AbstractView {
   #film = null;
   #comments = null;
-  #element = null;
 
   constructor (film, comments) {
+    super();
     this.#film = film;
     this.#comments = comments;
   }
@@ -46,15 +46,13 @@ export default class FilmDetailsView {
     return createFilmDetailsTemplate(this.#film, this.#comments);
   }
 
-  get element() {
-    if (!this.#element) {
-      this.#element = createElement(this.template);
-    }
+  setCloseBtnClickHandler = (callback) => {
+    this._callback.click = callback;
 
-    return this.#element;
-  }
+    this.element.querySelector('.film-details__close-btn').addEventListener('click', this.#closeBtnClickHandler);
+  };
 
-  removeElemnet() {
-    this.#element = null;
-  }
+  #closeBtnClickHandler = () => {
+    this._callback.click();
+  };
 }

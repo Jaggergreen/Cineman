@@ -1,4 +1,4 @@
-import { createElement } from '../render.js';
+import AbstractView from '../framework/view/abstract-view.js';
 
 const createFilmsSortTemplate = () => (
   `<ul class="sort">
@@ -8,22 +8,8 @@ const createFilmsSortTemplate = () => (
   </ul>`
 );
 
-export default class FilmsSortView {
-  #element = null;
-
+export default class FilmsSortView extends AbstractView {
   get template() {
     return createFilmsSortTemplate();
-  }
-
-  get element() {
-    if (!this.#element) {
-      this.#element = createElement(this.template);
-    }
-
-    return this.#element;
-  }
-
-  removeElemnet() {
-    this.#element = null;
   }
 }

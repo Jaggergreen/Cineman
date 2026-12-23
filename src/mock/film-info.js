@@ -19,9 +19,12 @@ import {
   getRandomFloat,
   getRandomElements,
   getRandomString,
+} from '../utils/common.js';
+
+import {
   getRandomDateByYears,
   formateMinutesToTime,
-} from '../utils.js';
+} from '../utils/film.js';
 
 const getRating = () => getRandomFloat(Rating.MIN, Rating.MAX, 1);
 
